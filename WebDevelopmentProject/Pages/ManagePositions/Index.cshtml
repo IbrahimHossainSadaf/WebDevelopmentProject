@@ -1,0 +1,41 @@
+@page
+@model WebDevelopmentProject.Pages.ManagePositions.IndexModel
+@{
+    ViewData["Title"] = "Manage Positions";
+}
+
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="mb-0">Job Positions</h3>
+            <p class="text-muted small mb-0">Define position titles and fixed base salaries.</p>
+        </div>
+        <a asp-page="Edit" class="btn btn-dark btn-sm">Create Position</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-sm mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Title</th>
+                        <th>Salary</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Positions)
+                    {
+                        <tr>
+                            <td>@p.Title</td>
+                            <td>@p.Salary.ToString("C")</td>
+                            <td class="text-end">
+                                <a asp-page="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,85 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+@if (!Model.IsAuthenticated)
+{
+    <div class="text-center py-5">
+        <h1 class="display-4">Welcome to PayMate</h1>
+        <p class="lead text-muted">Sign in to manage requests and view your account.</p>
+        <div class="mt-4">
+            <a asp-page="/Login" class="btn btn-primary btn-lg me-2">Sign in</a>
+            <a asp-page="/Register" class="btn btn-outline-secondary btn-lg">Create account</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card shadow-sm mb-3">
+                    <div class="card-body">
+                        <h4 class="card-title mb-2">Welcome, @Model.EmployeeProfile?.FullName</h4>
+                        <p class="text-muted small mb-0">@Model.EmployeeProfile?.Position</p>
+                        <hr />
+                        @if (!string.IsNullOrEmpty(Model.StatusMessage))
+                        {
+                            <div class="alert alert-success small">@Model.StatusMessage</div>
+                        }
+                        <form method="post">
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+                            <div class="mb-3">
+                                <label class="form-label small">Email</label>
+                                <input class="form-control" value="@Model.EmployeeProfile?.Email" readonly />
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Profile.FullName" class="form-label small">Full name</label>
+                                <input asp-for="Profile.FullName" class="form-control" />
+                                <span asp-validation-for="Profile.FullName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Profile.Position" class="form-label small">Position</label>
+                                <input asp-for="Profile.Position" class="form-control" />
+                                <span asp-validation-for="Profile.Position" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Profile.Password" class="form-label small">Password</label>
+                                <input asp-for="Profile.Password" class="form-control" />
+                                <span class="text-muted small">Leave blank to keep existing password</span>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-dark">Save profile</button>
+                                <a asp-page="/EmployeeDashboard" class="btn btn-outline-secondary">My Dashboard</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Account Overview</h5>
+                        <p class="mb-1"><strong>Role:</strong> @Model.EmployeeProfile?.Role</p>
+                        <p class="mb-1"><strong>Base Salary:</strong> @Model.EmployeeProfile?.BaseSalary.ToString("C")</p>
+                        <p class="mb-1"><strong>Current Balance:</strong> @Model.EmployeeProfile?.CurrentBalance.ToString("C")</p>
+                        <hr />
+                        <a asp-page="/ManageEmployees/Details" asp-route-id="@Model.EmployeeProfile?.Id" class="btn btn-outline-secondary btn-sm">View full profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37203.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebDevelopmentProject", "WebDevelopmentProject\WebDevelopmentProject.csproj", "{07F008CE-EA2D-C50D-C70E-444656A1B03C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebDevelopmentProject.AppHost", "WebDevelopmentProject.AppHost\WebDevelopmentProject.AppHost.csproj", "{EF35DB11-96C0-4F1C-82C4-D7C62BE69821}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebDevelopmentProject.ServiceDefaults", "WebDevelopmentProject.ServiceDefaults\WebDevelopmentProject.ServiceDefaults.csproj", "{2E299AEE-1C39-C9FA-6A6C-0CA3257B0B74}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{07F008CE-EA2D-C50D-C70E-444656A1B03C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{07F008CE-EA2D-C50D-C70E-444656A1B03C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{07F008CE-EA2D-C50D-C70E-444656A1B03C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{07F008CE-EA2D-C50D-C70E-444656A1B03C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF35DB11-96C0-4F1C-82C4-D7C62BE69821}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF35DB11-96C0-4F1C-82C4-D7C62BE69821}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF35DB11-96C0-4F1C-82C4-D7C62BE69821}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF35DB11-96C0-4F1C-82C4-D7C62BE69821}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2E299AEE-1C39-C9FA-6A6C-0CA3257B0B74}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E299AEE-1C39-C9FA-6A6C-0CA3257B0B74}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E299AEE-1C39-C9FA-6A6C-0CA3257B0B74}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E299AEE-1C39-C9FA-6A6C-0CA3257B0B74}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5673EE21-35B6-4374-9FC2-6F4990FF8688}
+	EndGlobalSection
+EndGlobal

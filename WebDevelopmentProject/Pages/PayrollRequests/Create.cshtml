@@ -1,0 +1,62 @@
+﻿@page
+@model WebDevelopmentProject.Pages.PayrollRequests.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>WithdrawalRequest</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="WithdrawalRequest.EmployeeId" class="control-label"></label>
+                <input asp-for="WithdrawalRequest.EmployeeId" class="form-control" aria-required="true"/>
+                <span asp-validation-for="WithdrawalRequest.EmployeeId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="WithdrawalRequest.Amount" class="control-label"></label>
+                <input asp-for="WithdrawalRequest.Amount" class="form-control" aria-required="true"/>
+                <span asp-validation-for="WithdrawalRequest.Amount" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WithdrawalRequest.Bonus" class="control-label"></label>
+                <input asp-for="WithdrawalRequest.Bonus" class="form-control" />
+                <span asp-validation-for="WithdrawalRequest.Bonus" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WithdrawalRequest.Deductions" class="control-label"></label>
+                <input asp-for="WithdrawalRequest.Deductions" class="form-control" />
+                <span asp-validation-for="WithdrawalRequest.Deductions" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WithdrawalRequest.RequestDate" class="control-label"></label>
+                <input asp-for="WithdrawalRequest.RequestDate" class="form-control" />
+                <span asp-validation-for="WithdrawalRequest.RequestDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="WithdrawalRequest.Status" class="control-label"></label>
+                <input asp-for="WithdrawalRequest.Status" class="form-control" aria-required="true"/>
+                <span asp-validation-for="WithdrawalRequest.Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

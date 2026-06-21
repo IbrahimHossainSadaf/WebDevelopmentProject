@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PayMate</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebDevelopmentProject.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark border-bottom box-shadow mb-4 py-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-uppercase tracking-wider" asp-area="" asp-page="/Index">
+                    <span class="text-primary">💳</span> PayMate
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 gap-2">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-light-50 px-3 rounded hover-effect" asp-page="/ManageEmployees/Index">Employees</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-light-50 px-3 rounded hover-effect" asp-page="/PayrollRequests/Index">Requests</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-light-50 px-3 rounded hover-effect" asp-page="/CompanyTreasury/Index">Treasury</a>
+                                </li>
+                            }
+                            else if (User.IsInRole("Employee"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-light-50 px-3 rounded hover-effect" asp-page="/EmployeeDashboard">My Dashboard</a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <div class="d-flex align-items-center">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <span class="navbar-text text-light me-3 small">
+                                Logged in as: <strong class="text-white">@User.Identity.Name</strong>
+                            </span>
+                            <a class="btn btn-sm btn-outline-light rounded-pill px-3" asp-page="/Login" asp-page-handler="Logout">Sign Out</a>
+                        }
+                        else
+                        {
+                            <a class="btn btn-sm btn-primary rounded-pill px-4 fw-bold" asp-page="/Login">Portal Login</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top py-3 text-muted">
+            <div class="container d-flex justify-content-between">
+            <div>&copy; 2026 - PayMate</div>
+            <div><a asp-page="/Privacy">Privacy</a></div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

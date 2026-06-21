@@ -1,0 +1,32 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+.vs/
+
+# Local DB
+*.mdf
+*.ldf
+
+# Rider
+.idea/
+
+# Publish
+publish/
+
+# Secrets
+appsettings.*.json
+
+# Node
+node_modules/
+
+# Logs
+*.log
+
+# Resharper
+_ReSharper*/

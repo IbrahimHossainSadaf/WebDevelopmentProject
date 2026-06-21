@@ -1,0 +1,58 @@
+﻿@page
+@model WebDevelopmentProject.Pages.ManageEmployees.IndexModel
+@{
+    ViewData["Title"] = "Employee Directory";
+}
+
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark m-0">Employee Management</h2>
+            <p class="text-muted small m-0">Review, register, and update internal user staff profiles.</p>
+        </div>
+        <a asp-page="Create" class="btn btn-dark btn-md rounded-3 px-4 shadow-sm fw-bold">
+            + Register Employee
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light border-bottom text-uppercase fs-7 tracking-wider">
+                    <tr>
+                        <th class="ps-4 py-3 text-muted">Full Name</th>
+                        <th class="py-3 text-muted">Email</th>
+                        <th class="py-3 text-muted">Position</th>
+                        <th class="py-3 text-muted">Base Salary</th>
+                        <th class="py-3 text-muted">Current Balance</th>
+                        <th class="py-3 text-muted">Role</th>
+                        <th class="pe-4 py-3 text-end text-muted">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="border-top-0">
+                @foreach (var item in Model.Employee) {
+                    <tr>
+                        <td class="ps-4 py-3 fw-bold text-dark">@Html.DisplayFor(modelItem => item.FullName)</td>
+                        <td class="py-3 text-secondary">@Html.DisplayFor(modelItem => item.Email)</td>
+                        <td class="py-3"><span class="badge bg-light text-dark border px-2.5 py-1.5 rounded-2">@Html.DisplayFor(modelItem => item.Position)</span></td>
+                        <td class="py-3 fw-semibold text-dark">$@Html.DisplayFor(modelItem => item.BaseSalary)</td>
+                        <td class="py-3 text-success fw-bold">$@Html.DisplayFor(modelItem => item.CurrentBalance)</td>
+                        <td class="py-3">
+                            <span class="badge @(item.Role == "Admin" ? "bg-dark text-white" : "bg-secondary text-white") rounded-pill px-3">
+                                @Html.DisplayFor(modelItem => item.Role)
+                            </span>
+                        </td>
+                        <td class="pe-4 py-3 text-end">
+                            <div class="btn-group btn-group-sm">
+                                <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-outline-secondary border-0 px-2.5">Edit</a>
+                                <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-outline-secondary border-0 px-2.5">Details</a>
+                                <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-outline-danger border-0 px-2.5">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

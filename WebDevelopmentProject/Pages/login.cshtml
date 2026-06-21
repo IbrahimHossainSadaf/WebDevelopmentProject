@@ -1,0 +1,42 @@
+﻿@page
+@model WebDevelopmentProject.Pages.LoginModel
+@{
+    ViewData["Title"] = "Sign In";
+}
+
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 bg-light p-4 rounded-3">
+            <div class="card-body">
+                <h3 class="text-center mb-4 fw-bold text-dark">Portal Login</h3>
+
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger text-center p-2 small">@Model.ErrorMessage</div>
+                }
+
+                <form method="post" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">Email Address</label>
+                        <input asp-for="Email" class="form-control form-control-lg border-0 shadow-sm" placeholder="name@company.com" required />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted">Password</label>
+                        <input asp-for="Password" type="password" class="form-control form-control-lg border-0 shadow-sm" placeholder="••••••••" required />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100 btn-lg shadow-sm rounded-3">Sign In</button>
+                </form>
+
+                <div class="text-center mt-3 small">
+                    <a asp-page="/Register">Create an account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

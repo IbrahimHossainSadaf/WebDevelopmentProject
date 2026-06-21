@@ -1,0 +1,75 @@
+﻿@page
+@model WebDevelopmentProject.Pages.ManageEmployees.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Employee</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Employee.Id" />
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Employee.Email" class="control-label"></label>
+                <input asp-for="Employee.Email" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Employee.Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Employee.Password" class="control-label"></label>
+                <input asp-for="Employee.Password" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Employee.Password" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Employee.FullName" class="control-label"></label>
+                <input asp-for="Employee.FullName" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Employee.FullName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="control-label">Position</label>
+                <select asp-for="SelectedPositionId" class="form-select">
+                    <option value="0">-- Keep current / Select position --</option>
+                    @foreach (var p in Model.Positions)
+                    {
+                        <option value="@p.Id" selected="@(p.Id == Model.SelectedPositionId ? "selected" : null)">@p.Title (@p.Salary.ToString("C"))</option>
+                    }
+                </select>
+                <span class="text-muted small">Selecting a position will update the base salary automatically.</span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Employee.BaseSalary" class="control-label"></label>
+                <input asp-for="Employee.BaseSalary" class="form-control" />
+                <span asp-validation-for="Employee.BaseSalary" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Employee.CurrentBalance" class="control-label"></label>
+                <input asp-for="Employee.CurrentBalance" class="form-control" />
+                <span asp-validation-for="Employee.CurrentBalance" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Employee.Role" class="control-label"></label>
+                <input asp-for="Employee.Role" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Employee.Role" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
